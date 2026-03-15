@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eco-Sorter Mini Game</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; background: #e0f7fa; overflow: hidden; }
+        #game-board { width: 100%; height: 400px; border: 5px solid #4caf50; position: relative; background: white; border-radius: 20px; cursor: crosshair; }
+        .item { position: absolute; font-size: 40px; cursor: pointer; user-select: none; }
+        #score { font-size: 24px; color: #2e7d32; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Eco-Sorter: Click the Good!</h1>
+    <div id="score">Score: 0</div>
+    <div id="game-board"></div>
+    <p>Tap 🌿 (Nature) or ⚡ (Energy). Avoid 🗑️ (Waste)!</p>
+
+    <script>
+        let score = 0;
+        const board = document.getElementById('game-board');
+        const scoreDisplay = document.getElementById('score');
+        const items = ['🌿', '⚡', '🌸', '💡', '🗑️'];
+
+        function createItem() {
+            const item = document.createElement('div');
+            const type = items[Math.floor(Math.random() * items.length)];
+            item.innerText = type;
+            item.className = 'item';
+            item.style.left = Math.random() * 90 + '%';
+            item.style.top = Math.random() * 80 + '%';
+            
+            item.onclick = function() {
+                if (type === '🗑️') {
+                    score -= 5;
+                    board.style.backgroundColor = '#ffcdd2';
+                } else {
+                    score += 10;
+                    board.style.backgroundColor = '#c8e6c9';
+                }
+                scoreDisplay.innerText = "Score: " + score;
+                this.remove();
+                setTimeout(() => board.style.backgroundColor = 'white', 200);
+            };
+
+            board.appendChild(item);
+            setTimeout(() => { if(item.parentNode) item.remove(); }, 2000);
+        }
+
+        setInterval(createItem, 1000);
+    </script>
+</body>
+</html>
